@@ -252,6 +252,18 @@ $('#doImport').onclick=()=>{
 };
 $('#doClear').onclick=()=>{if(confirm('Стереть все данные?')){data={pay:[],debt:[]};save();}};
 
+// загрузка данных по персональной ссылке (#load=<base64>) — данные едут в ссылке, не в коде
+try{
+  const m=location.hash.match(/^#load=(.+)$/);
+  if(m){
+    const str=decodeURIComponent(Array.prototype.map.call(atob(m[1]),
+      c=>'%'+('00'+c.charCodeAt(0).toString(16)).slice(-2)).join(''));
+    const d=JSON.parse(str);
+    if(d&&Array.isArray(d.pay)&&Array.isArray(d.debt)){data=d;LS.set(data);}
+    history.replaceState(null,'',location.pathname+location.search);
+  }
+}catch(e){}
+
 render();
 </script>
 </body>
